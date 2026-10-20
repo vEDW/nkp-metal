@@ -18,8 +18,8 @@
 
 #------------------------------------------------------------------------------
 
-#check if bootstrap-token file exists
-if [[ ! -f "./bootstrap-token" ]]; then
+#check if bootstrap-token.conf file exists
+if [[ ! -f "./bootstrap_token.conf" ]]; then
     echo "bootstrap-token file not found. Please run 3-get-nkp-bootstrap-token.sh first to generate the bootstrap-token file."
     exit 1
 fi
