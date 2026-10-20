@@ -81,7 +81,7 @@ fi
 
 #verify if NKP edition is PRO or ULTIMATE. If not, exit with error.
 NKPEDITION=$(kubectl get license -n kommander nutanix-license -o jsonpath='{.status.dkpLevel}')
-if [[ "$NKPEDITION" != "PRO" && "$NKPEDITION" != "ULTIMATE" ]]; then
+if [[ "$NKPEDITION" != "Pro" && "$NKPEDITION" != "Ultimate" ]]; then
     echo "NKP edition is $NKPEDITION. Please upgrade to PRO or ULTIMATE edition to use NKP Metal."
     exit 1
 fi
