@@ -30,3 +30,5 @@ if [ $DOCKERTEST -ne 0 ]; then
 fi
 
 docker run -d -p 8080:80 -v "$PWD"/hosted:/srv --name nkp-metal-isos caddy caddy file-server --browse
+IPADDRESS=$(ip -br a |grep eth0 | awk '{print $3}' |cut -d "/" -f1)
+echo "connect via http://$IPADDRESS:8080"
