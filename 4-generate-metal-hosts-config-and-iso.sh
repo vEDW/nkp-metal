@@ -62,6 +62,13 @@ if [[ -z "$NODE_PASSWD" ]]; then
     echo "Password cannot be empty. Please provide a valid password."
     exit 1
 fi
+#double check password
+read -s -p "Confirm the password for the ironstack user: " NODE_PASSWD2
+echo
+if [[ "$NODE_PASSWD" != "$NODE_PASSWD2" ]]; then
+    echo "Passwords do not match. Please run the script again and provide matching passwords."
+    exit 1
+fi
 
 export HOST_NAME=$NODE_NAME
 export NODE_ID=$NODE_NAME

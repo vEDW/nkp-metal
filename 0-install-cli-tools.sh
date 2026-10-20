@@ -73,9 +73,9 @@ MKPASSWDTEST=$(mkpasswd --help > /dev/null 2>&1; echo $?)
 if [ $MKPASSWDTEST -ne 0 ]; then
     echo "mkpasswd is not installed. Attempting to install mkpasswd..."
     if [ -f /etc/debian_version ]; then
-        sudo apt-get update && sudo apt-get install -y whois
+        sudo apt-get update && sudo apt-get install -y whois mkpasswd
     elif [ -f /etc/redhat-release ]; then
-        sudo yum install -y whois
+        sudo yum install -y whois mkpasswd
     else
         echo "Unsupported Linux distribution. Please install mkpasswd manually."
         exit 1
