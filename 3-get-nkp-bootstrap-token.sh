@@ -66,6 +66,26 @@ if [[ -z "$KOMANDERCRD" ]]; then
     exit 1
 fi
 
+#verify NKP version
+NKPCLUSTERVERSION=$(kubectl get kommandercore --no-headers |awk '{print $2}')
+if [ $? -ne 0 ]; then
+    echo "Failed to get NKP cluster version (kommandercore)."
+    exit 1
+fi
+#check if the version is 2.19.x or higher
+NKPCLUSTERVERSIONMID=$(echo $NKPCLUSTERVERSION | awk -F. '{print $2}')
+if [[ $NKPCLUSTERVERSIONMID -lt 19 ]]; then
+    echo "NKP cluster version is $NKPCLUSTERVERSION. Please upgrade to NKP version 2.19.x or higher."
+    exit 1
+fi
+
+#verify if NKP edition is PRO or ULTIMATE. If not, exit with error.
+NKPEDITION=$(kubectl get license -n kommander nutanix-license -o jsonpath='{.status.dkpLevel}')
+if [[ "$NKPEDITION" != "PRO" && "$NKPEDITION" != "ULTIMATE" ]]; then
+    echo "NKP edition is $NKPEDITION. Please upgrade to PRO or ULTIMATE edition to use NKP Metal."
+    exit 1
+fi
+
 #verify that file is not present before creating it.
 if [[ -f "./bootstrap_token.conf" ]]; then
     echo "bootstrap_token.conf file already exists. Please remove it before proceeding if you want to recreate it."
@@ -78,5 +98,7 @@ $NKPCLIPATH/nkp create bootstrap-token > bootstrap_token.conf
 if [ $? -ne 0 ]; then
     echo "Failed to create bootstrap token. Please check your NKP CLI setup and cluster connection."
     exit 1
+else
+    echo "Bootstrap token created successfully and saved to bootstrap_token.conf"
 fi
 
