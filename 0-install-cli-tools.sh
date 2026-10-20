@@ -34,6 +34,8 @@ NKPCLITEST=$(nkp version > /dev/null 2>&1; echo $?)
 if [ $NKPCLITEST -ne 0 ]; then
     echo "Nutanix NKP CLI is not installed. Please install the NKP CLI before proceeding. You can download it from https://portal.nutanix.com/page/downloads?product=nkp"
     exit 1
+else
+    echo "nkp cli present"
 fi
 
 # test if xorriso is present and install if needed. take linux os into consideration.
@@ -48,6 +50,8 @@ if [ $XORRISOTEST -ne 0 ]; then
         echo "Unsupported Linux distribution. Please install xorriso manually."
         exit 1
     fi
+else
+    echo "xorriso is already present"
 fi
 
 # get caddy docker image if not present
@@ -60,4 +64,6 @@ if [ -z "$CADDYTEST" ]; then
         echo "Failed to pull caddy:latest Docker image. Please check your Docker setup and network connection."
         exit 1
     fi
+else
+    echo "caddy docker image present"
 fi
