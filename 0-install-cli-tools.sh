@@ -67,3 +67,19 @@ if [ -z "$CADDYTEST" ]; then
 else
     echo "caddy docker image present"
 fi
+
+#check that mkpasswd is present for generating password hash for ironstack user.
+MKPASSWDTEST=$(mkpasswd --help > /dev/null 2>&1; echo $?)
+if [ $MKPASSWDTEST -ne 0 ]; then
+    echo "mkpasswd is not installed. Attempting to install mkpasswd..."
+    if [ -f /etc/debian_version ]; then
+        sudo apt-get update && sudo apt-get install -y whois
+    elif [ -f /etc/redhat-release ]; then
+        sudo yum install -y whois
+    else
+        echo "Unsupported Linux distribution. Please install mkpasswd manually."
+        exit 1
+    fi
+else
+    echo "mkpasswd is already present"
+fi
