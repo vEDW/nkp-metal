@@ -99,4 +99,6 @@ xorriso -as mkisofs \
   ${NODE_CONFIGS_DIR}/user-data ${NODE_CONFIGS_DIR}/meta-data
 
 
-echo "Generated: hosted/cloud-configs/${NODE_ID}-cloud-config.iso"
+echo "Generated: "
+echo " Cloud-init : $OUT"
+echo " Config ISO : hosted/cloud-configs/${NODE_ID}-cloud-config.iso"
